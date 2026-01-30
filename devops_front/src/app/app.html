@@ -1,0 +1,29 @@
+<div class="container">
+  <h1>Task Manager</h1>
+
+  <div class="input-group">
+    <input 
+      type="text" 
+      [ngModel]="newTaskTitle()" 
+      (ngModelChange)="newTaskTitle.set($event)" 
+      placeholder="Enter a new task..."
+      (keyup.enter)="addTask()"
+    >
+    <button class="add-btn" (click)="addTask()">Add Task</button>
+  </div>
+
+  <ul class="task-list">
+    @for (task of tasks(); track task.id) {
+      <li class="task-item">
+        <span class="task-title">{{ task.title }}</span>
+        <button class="delete-btn" (click)="deleteTask(task.id)">Delete</button>
+      </li>
+    }
+  </ul>
+
+  @if (tasks().length === 0) {
+    <p class="empty-message">No tasks available. Add one above!</p>
+  }
+</div>
+
+<router-outlet />
